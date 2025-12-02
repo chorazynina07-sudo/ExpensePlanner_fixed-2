@@ -1,0 +1,9 @@
+@model ExpensePlanner.ViewModels.CsvImportViewModel
+
+<form asp-action="Import" method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label>Plik CSV</label>
+        <input type="file" name="file" class="form-control" accept=".csv" />
+    </div>
+    <button class="btn btn-primary">Importuj</button>
+</form>

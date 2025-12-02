@@ -1,0 +1,74 @@
+@model ExpensePlanner.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    var percent = Model.MonthlyBudget > 0 ? Math.Min(100, (double)(Model.SpentThisMonth / Model.MonthlyBudget) * 100) : 0;
+    var remaining = Model.Remaining;
+}
+
+<div class="grid">
+    <div>
+        <div class="card fade-up">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+                <div>
+                    <h2 style="margin:0">Witaj, @Model.FirstName!</h2>
+                    <div class="small muted">Twoje konto — założone: @Model.CreatedAt.ToShortDateString()</div>
+                </div>
+                <div style="text-align:right">
+                    <a class="btn" href="/Identity/Account/Manage">Edytuj profil</a>
+                </div>
+            </div>
+
+            <div style="margin-top:16px;display:flex;gap:16px;align-items:center">
+                <div style="flex:1">
+                    <div class="small muted">Miesięczny budżet</div>
+                    <div style="font-size:20px;font-weight:700">@Model.MonthlyBudget.ToString("C")</div>
+
+                    <div style="margin-top:12px">
+                        <div style="height:12px;background:#eef3fa;border-radius:8px;overflow:hidden">
+                            <div style="width:@percent%;height:100%;background:linear-gradient(90deg,#ff6b6b,#ff922b)"></div>
+                        </div>
+                        <div class="small muted" style="margin-top:6px">@Model.SpentThisMonth.ToString("C") used • @percent.ToString("F0")% </div>
+                    </div>
+
+                    <div style="margin-top:12px">
+                        <strong>Pozostało: </strong> <span style="color:@(remaining < 0 ? "#c92a2a" : "#157347")">@remaining.ToString("C")</span>
+                    </div>
+                </div>
+
+                <div style="width:320px">
+                    <h4 style="margin:0 0 8px 0">Szybkie akcje</h4>
+                    <a class="btn" href="/Expenses/Create" style="display:block;margin-bottom:8px">Dodaj wydatek / przychód</a>
+                    <a class="btn" href="/Expenses" style="display:block;background:#eef2f7;color:#0b1220">Przeglądaj wydatki</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card fade-up" style="margin-top:18px">
+            <h3>Wydatki</h3>
+            @if (Model.RecentExpenses.Any())
+            {
+                <ul>
+                    @foreach (var expense in Model.RecentExpenses)
+                    {
+                        <li>
+                            <strong>@expense.Title</strong> - @expense.Amount.ToString("C") (@expense.Date.ToShortDateString())
+                        </li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <p class="muted">Brak ostatnich wydatków do wyświetlenia.</p>
+            }
+        </div>
+    </div>
+
+    <aside>
+        <div class="card fade-up">
+            <h3>Profil</h3>
+            <img src="@Model.AvatarUrl" alt="Avatar" style="width:100px;height:100px;border-radius:50%;object-fit:cover" />
+            <p style="margin-top:8px"><strong>@Model.FirstName @Model.LastName</strong></p>
+            <p class="muted">@Model.Email</p>
+        </div>
+    </aside>
+</div>

@@ -1,0 +1,15 @@
+@page
+@model ExpensePlanner.Areas.Identity.Pages.Account.ConfirmEmailModel
+@{
+    ViewData["Title"] = "Potwierdzenie email";
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card p-4 mx-auto" style="max-width:580px;">
+    <h2 class="text-center mb-3">Adres email został potwierdzony 🎉</h2>
+    <p class="text-center text-muted">Możesz teraz zalogować się do aplikacji.</p>
+
+    <div class="text-center mt-4">
+        <a href="/Identity/Account/Login" class="btn btn-primary">Przejdź do logowania</a>
+    </div>
+</div>

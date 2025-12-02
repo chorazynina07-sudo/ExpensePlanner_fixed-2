@@ -1,0 +1,23 @@
+@model ExpensePlanner.ViewModels.ExpenseViewModel
+@{
+    ViewData["Title"] = "Usuń zapis";
+}
+
+<div class="card" style="max-width:720px;margin:0 auto">
+    <h3>Usuń zapis</h3>
+    <p>Czy na pewno chcesz usunąć ten zapis?</p>
+
+    <dl>
+        <dt>Title</dt><dd>@Model.Title</dd>
+        <dt>Kwota</dt><dd>@(Model.IsExpense ? "-" : "+")@Math.Abs(Model.Amount).ToString("C")</dd>
+        <dt>Data</dt><dd>@Model.TransactionDate.ToShortDateString()</dd>
+        <dt>Kategoria</dt><dd>@Model.Category</dd>
+        <dt>Notatki</dt><dd>@Model.Notes</dd>
+    </dl>
+
+    <form asp-action="Delete" asp-route-id="@Model.ExpenseId" method="post">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn" style="background:#e11d48">Usuń</button>
+        <a class="btn" href="/Expenses" style="background:#eef2f7;color:#0b1220">Anuluj</a>
+    </form>
+</div>

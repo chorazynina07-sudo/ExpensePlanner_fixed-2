@@ -1,0 +1,47 @@
+@{
+    ViewData["Title"] = "Summary";
+    Layout = "_Layout";
+    var byCategory = ViewBag.ByCategory as Dictionary<string, decimal> ?? new();
+    var monthly = ViewBag.Monthly as Dictionary<string, decimal> ?? new();
+    decimal total = ViewBag.Total ?? 0m;
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card card-compact p-3 mb-3">
+            <h5>Total spent</h5>
+            <h2>@String.Format("{0:C}", total)</h2>
+        </div>
+
+        <div class="card p-3">
+            <h5>By category</h5>
+            <ul class="list-group list-group-flush">
+                @foreach(var kv in byCategory)
+                {
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>@kv.Key</span>
+                        <span>@String.Format("{0:C}", kv.Value)</span>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card p-3">
+            <h5>Monthly (last months)</h5>
+            <table class="table">
+                <thead><tr><th>Month</th><th class="text-end">Total</th></tr></thead>
+                <tbody>
+                @foreach(var kv in monthly)
+                {
+                    <tr>
+                        <td>@kv.Key</td>
+                        <td class="text-end">@String.Format("{0:C}", kv.Value)</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

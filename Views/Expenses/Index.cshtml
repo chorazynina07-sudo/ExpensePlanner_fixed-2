@@ -1,0 +1,100 @@
+@model IEnumerable<ExpensePlanner.ViewModels.ExpenseViewModel>
+@{
+    ViewData["Title"] = "Wydatki";
+}
+<div class="grid">
+    <div>
+        <div class="card fade-up">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+                <h2>Wydatki</h2>
+                <a class="btn" href="/Expenses/Create">Dodaj zapis</a>
+            </div>
+
+            @if (Model?.Any() == true)
+            {
+                <table style="margin-top:18px" aria-label="Lista wydatków">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Amount</th>
+                            <th>Transaction Date</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Created At</th>
+                            <th style="width:160px">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach(var expense in Model)
+                    {
+                        var cls = expense.IsExpense ? "color: #c92a2a;" : "color: #157347;";
+                        <tr>
+                            <td>@expense.Title</td>
+                            <td style="@cls">@((expense.IsExpense ? "-" : "+"))@Math.Abs(expense.Amount).ToString("C")</td>
+                            <td>@expense.TransactionDate.ToShortDateString()</td>
+                            <td>@expense.Name</td>
+                            <td>@expense.Category</td>
+                            <td>@expense.CreatedAt.ToShortDateString()</td>
+                            <td>
+                                <a class="btn" style="padding:6px 10px;margin-right:8px;font-size:0.9rem" asp-action="Edit" asp-route-id="@expense.ExpenseId">Edytuj</a>
+
+                                <form asp-action="Delete" asp-route-id="@expense.ExpenseId" method="post" style="display:inline" onsubmit="return confirm('Czy na pewno chcesz usunąć ten zapis?');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn" style="background:#e11d48;padding:6px 10px;font-size:0.9rem">Usuń</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p class="muted">Brak wydatków do wyświetlenia.</p>
+            }
+        </div>
+    </div>
+
+    <aside>
+        <div class="card fade-up">
+            <h3>Wydatki według kategorii</h3>
+            <canvas id="spendingChart" style="height:220px;margin-top:12px"></canvas>
+            <div style="margin-top:12px" class="small muted">Wykres pokazuje wydatki (bez przychodów)</div>
+        </div>
+        <div style="height:18px"></div>
+        <div class="card fade-up">
+            <h4>Porady</h4>
+            <ul class="small">
+                <li>Wybierz kategorię przy dodawaniu zapisu — tylko wydatki są pokazywane na wykresie</li>
+                <li>Przychody są oznaczone zielonymi wartościami i nie zwiększają wykresu wydatków</li>
+            </ul>
+        </div>
+    </aside>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        (function() {
+            const labels = @Html.Raw(ViewBag.ChartLabels ?? "[]");
+            const data = @Html.Raw(ViewBag.ChartData ?? "[]");
+
+            const ctx = document.getElementById('spendingChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        borderWidth: 0,
+                        backgroundColor: ['#0070f3','#ff6b6b','#ffd43b','#6bc1a4','#9f7aea','#4dabf7','#ff922b'],
+                        data: data
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { position: 'bottom' } }
+                }
+            });
+        })();
+    </script>
+}

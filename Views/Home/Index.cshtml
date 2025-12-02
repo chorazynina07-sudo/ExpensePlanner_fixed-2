@@ -1,0 +1,13 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "_Layout";
+}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card card-compact p-4">
+            <h3>Welcome to ExpensePlanner</h3>
+            <p>Sum of all expenses: <strong>@String.Format("{0:C}", ViewBag.Total ?? 0)</strong></p>
+            <a class="btn btn-primary" href="/Expenses">View expenses</a>
+        </div>
+    </div>
+</div>

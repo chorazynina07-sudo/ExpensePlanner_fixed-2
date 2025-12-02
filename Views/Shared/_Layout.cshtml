@@ -1,0 +1,95 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using ExpensePlanner.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+<!doctype html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - ExpensePlanner</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/css/apple-style.css">
+    <style>
+        :root{
+            --bg:#f5f7fb;
+            --card:#ffffff;
+            --muted:#6b7280;
+            --accent:#0b5fff;
+            --accent-2:#14a44d;
+            --radius:12px;
+        }
+        body{ font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:var(--bg); color:#0b1220; margin:0; }
+        .container{ max-width:1100px; margin:36px auto; padding:0 20px;}
+        header{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:28px;}
+        .brand{ display:flex; align-items:center; gap:12px;}
+        .logo{ width:52px; height:52px; border-radius:12px; background:linear-gradient(135deg,#eef6ff,#ffffff); display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--accent); box-shadow:0 8px 24px rgba(11,18,32,.06); }
+        nav a{ margin-left:14px; text-decoration:none; color:var(--muted); font-weight:600;}
+        .card{ background:var(--card); border-radius:var(--radius); padding:20px; box-shadow:0 8px 24px rgba(11,18,32,.06); }
+        .grid{ display:grid; grid-template-columns: 1fr 360px; gap:22px; }
+        .fade-up{ transform:translateY(6px); opacity:0; animation:up .38s forwards; }
+        @@keyframes up{ to{ transform:none; opacity:1; } }
+        table{ width:100%; border-collapse:collapse; }
+        th,td{ padding:12px 8px; text-align:left; border-bottom:1px solid #eef3fa; }
+        .btn{ display:inline-block; padding:9px 14px; border-radius:10px; background:var(--accent); color:white; text-decoration:none; font-weight:700; box-shadow:0 10px 30px rgba(11,18,32,.06); }
+        .muted{ color:var(--muted); font-weight:600; }
+        footer{ margin-top:28px; text-align:center; color:var(--muted); font-size:13px; }
+        .small{ font-size:13px; color:var(--muted); }
+        input,select,textarea{ width:100%; padding:10px 12px; border-radius:8px; border:1px solid #e6eefc; background:white; }
+    </style>
+
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="brand">
+                <div class="logo" aria-label="ExpensePlanner Logo">EP</div>
+                <div>
+                    <div style="font-weight:700;font-size:18px">ExpensePlanner</div>
+                    <div class="small">Kontroluj swoje wydatki</div>
+                </div>
+            </div>
+            <nav>
+                <a href="/">Dashboard</a>
+                <a href="/Expenses">Wydatki</a>
+                <a href="/Reports">Raporty</a>
+                @if (SignInManager.IsSignedIn(User))
+                {
+                    <a href="/Identity/Account/Manage">Konto</a>
+                    <!-- Use POST form for logout to invoke Identity SignOut via antiforgery-protected POST -->
+                    <form asp-area="Identity" asp-page="/Account/Logout" method="post" style="display:inline;margin-left:8px">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn" style="padding:8px 12px;font-weight:600">Wyloguj</button>
+                    </form>
+                }
+                else
+                {
+                    <a href="/Identity/Account/Login">Zaloguj</a>
+                    <a href="/Identity/Account/Register" class="btn">Zarejestruj</a>
+                }
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            @RenderBody()
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <div>© @DateTime.UtcNow.Year ExpensePlanner</div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

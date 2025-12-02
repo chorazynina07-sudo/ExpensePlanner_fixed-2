@@ -1,0 +1,46 @@
+:root{
+  --navy-900:#071028;
+  --navy-800:#0b1740;
+  --navy-700:#12305a;
+  --accent:#4da3ff;
+  --white:#ffffff;
+  --muted:#c9d3e5;
+}
+
+body.bg-navy { background: var(--navy-900); color: var(--white); }
+
+.navbar { background: linear-gradient(90deg, var(--navy-800), var(--navy-700)); }
+
+.expense-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.expense-icon {
+  width:62px; height:62px; border-radius:50%;
+  background: var(--accent); color: #02233a;
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:1.4rem;
+}
+
+.summary-box {
+  background: rgba(255,255,255,0.03);
+  border-radius: 14px;
+  padding: 20px;
+  text-align:center;
+}
+
+.summary-number { font-size:2rem; color:var(--white); font-weight:700; }
+.summary-label { color:var(--white); opacity:0.9; font-weight:600; }
+
+.details-table-wrapper {
+  margin-top: 20px;
+  background: rgba(255,255,255,0.02);
+  padding: 18px;
+  border-radius: 12px;
+}
+
+.table-custom thead th { color:var(--white); opacity:0.95; padding:10px; }
+.table-custom tbody td { color:var(--white); padding:12px; border-bottom: 1px solid rgba(255,255,255,0.03); }

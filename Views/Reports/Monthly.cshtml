@@ -1,0 +1,36 @@
+@model ExpensePlanner.ViewModels.ReportsMonthlyViewModel
+@{
+    ViewData["Title"] = "Raport miesięczny";
+}
+
+<div class="card">
+    <h2>Raport — @Model.Month/@Model.Year</h2>
+
+    <p><strong>Wydatki w miesiącu:</strong> @Model.Total.ToString("C")</p>
+
+    <h3>Podział na kategorie</h3>
+    @if (Model.Categories != null && Model.Categories.Any())
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th>Kategoria</th>
+                    <th>Razem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var kv in Model.Categories.OrderByDescending(x => x.Value))
+                {
+                    <tr>
+                        <td>@kv.Key</td>
+                        <td>@kv.Value.ToString("C")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p class="muted">Brak danych dla wybranego miesiąca.</p>
+    }
+</div>

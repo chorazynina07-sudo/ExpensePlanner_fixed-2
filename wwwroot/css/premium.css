@@ -1,0 +1,86 @@
+:root{
+    --bg:#f6f8fb;
+    --surface:#ffffff;
+    --muted:#6b7280;
+    --accent1:#4f46e5;
+    --accent2:#06b6d4;
+    --glass: rgba(255,255,255,0.7);
+    --shadow: 0 8px 30px rgba(15,23,42,0.06);
+    --radius: 12px;
+    --brand:#0f172a;
+    --card-gradient: linear-gradient(135deg, rgba(79,70,229,0.06), rgba(6,182,212,0.04));
+  }
+  
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: radial-gradient(circle at 10% 10%, rgba(99,102,241,0.04), transparent), var(--bg);
+    color: var(--brand);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding-bottom:30px;
+  }
+  
+  .brand-mark{
+    width:44px;height:44px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    background: linear-gradient(180deg,var(--accent1), #7c3aed);
+    color:white;font-weight:700;
+    box-shadow: 0 6px 18px rgba(99,102,241,0.12);
+  }
+  .brand-title{font-weight:700}
+  .brand-sub{font-size:11px;color:var(--muted)}
+  
+  .card{
+    border-radius:var(--radius);
+    box-shadow: var(--shadow);
+    background: var(--surface);
+    border: none;
+  }
+  
+  .bg-surface{ background: var(--bg); }
+  
+  /* Dashboard tiles */
+  .tile {
+    border-radius: 14px;
+    padding: 18px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,250,252,0.9));
+    box-shadow: var(--shadow);
+    min-height: 110px;
+  }
+  
+  /* Buttons */
+  .btn-primary {
+    background: linear-gradient(90deg,var(--accent1), #7c3aed);
+    border: none;
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(99,102,241,0.12);
+  }
+  .btn-outline-primary {
+    border-color: rgba(79,70,229,0.12);
+  }
+  
+  /* Expense card */
+  .expense-card {
+    display:flex;gap:12px;align-items:start;padding:14px;border-radius:12px;
+    background: var(--card-gradient);
+    border: 1px solid rgba(15,23,42,0.03);
+  }
+  .expense-avatar{
+    width:56px;height:56px;border-radius:12px;background:#eef2ff;display:flex;align-items:center;justify-content:center;font-weight:700;color:#3730a3;
+    font-size:1.25rem;
+  }
+  
+  /* Gallery */
+  .gallery img{border-radius:8px; box-shadow: 0 6px 18px rgba(15,23,42,0.06);}
+  
+  /* Forms */
+  .form-control{ border-radius:8px; box-shadow:none; }
+  .form-label{ font-weight:600; color:var(--muted) }
+  
+  /* Responsive tweaks */
+  @media (max-width: 767px) {
+    .brand-sub{ display:none; }
+  }
+  

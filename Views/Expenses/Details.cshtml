@@ -1,0 +1,17 @@
+@model ExpensePlanner.Models.Expense
+@{
+    ViewData["Title"] = "Expense Details";
+    Layout = "_Layout";
+}
+<h3>Expense Details</h3>
+
+<dl class="row">
+    <dt class="col-sm-3">Title</dt><dd class="col-sm-9">@Model.Title</dd>
+    <dt class="col-sm-3">Amount</dt><dd class="col-sm-9">@String.Format("{0:C}", Model.Amount)</dd>
+    <dt class="col-sm-3">Date</dt><dd class="col-sm-9">@Model.Date.ToString("yyyy-MM-dd")</dd>
+    <dt class="col-sm-3">Category</dt><dd class="col-sm-9">@Model.Category</dd>
+    <dt class="col-sm-3">Notes</dt><dd class="col-sm-9">@Model.Notes</dd>
+</dl>
+
+<a class="btn btn-primary" href="/Expenses/Edit/@Model.Id">Edit</a>
+<a class="btn btn-secondary" href="/Expenses">Back</a>

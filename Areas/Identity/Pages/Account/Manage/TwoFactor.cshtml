@@ -1,0 +1,25 @@
+@page
+@model ExpensePlanner.Areas.Identity.Pages.Account.Manage.TwoFactorModel
+
+<div class="card p-4 mx-auto" style="max-width:500px;">
+    <h3 class="text-center mb-3">Uwierzytelnianie dwuskładnikowe (2FA)</h3>
+
+    <p>Używaj Google Authenticator lub Authy.</p>
+
+    <div class="mb-3">
+        <strong>Kod QR:</strong>
+        <br/>
+        <img src="@Model.QrCodeImage" />
+    </div>
+
+    <div class="mb-3">
+        <strong>Kod tajny:</strong>
+        <div class="alert alert-info">@Model.SharedKey</div>
+    </div>
+
+    <form method="post">
+        <label class="form-label">Wpisz kod z aplikacji:</label>
+        <input type="text" class="form-control" name="VerificationCode"/>
+        <button class="btn btn-primary w-100 mt-3">Aktywuj 2FA</button>
+    </form>
+</div>
